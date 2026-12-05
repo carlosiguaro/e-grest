@@ -1,0 +1,20 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist"
+  },
+  "include": [
+    "index.ts",
+    "domain/**/*.ts",
+    "application/**/*.ts",
+    "adapters/**/*.ts",
+    "ui/**/*.ts",
+    "ui/**/*.tsx",
+    "events/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "references": [
+    { "path": "../../kernel" }
+  ]
+}

@@ -1,0 +1,7 @@
+packages:
+  - "packages/kernel"
+  - "packages/shared-infra"
+  - "packages/slices/*"
+  - "apps/*"
+allowBuilds:
+  esbuild: false

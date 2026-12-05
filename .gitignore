@@ -1,0 +1,28 @@
+# Dependencias y caché
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Builds
+dist/
+build/
+.vite/
+
+# Pruebas y reportes
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

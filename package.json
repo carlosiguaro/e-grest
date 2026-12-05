@@ -1,0 +1,38 @@
+{
+  "name": "egrest-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --pretty",
+    "lint": "eslint .",
+    "check:no-utils": "node scripts/check-no-utils.mjs",
+    "check:boundaries": "pnpm run check:no-utils && depcruise packages apps --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "dev:demo": "pnpm --filter @egrest/demo dev",
+    "build:demo": "pnpm --filter @egrest/demo build",
+    "db:up": "docker compose up -d --build postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "verify:all": "pnpm run typecheck && pnpm run lint && pnpm run check:boundaries && pnpm run test && pnpm run build:demo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^24.0.0",
+    "dependency-cruiser": "^16.0.0",
+    "eslint": "^9.0.0",
+    "fake-indexeddb": "^6.0.0",
+    "globals": "^15.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}

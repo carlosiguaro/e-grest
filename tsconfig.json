@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/kernel" },
+    { "path": "./packages/shared-infra" },
+    { "path": "./packages/slices/catalog" },
+    { "path": "./packages/slices/floor" },
+    { "path": "./packages/slices/ordering" },
+    { "path": "./packages/slices/kitchen" },
+    { "path": "./packages/slices/service" },
+    { "path": "./packages/slices/billing" },
+    { "path": "./packages/slices/admin" },
+    { "path": "./packages/slices/platform" },
+    { "path": "./apps/demo" }
+  ]
+}
