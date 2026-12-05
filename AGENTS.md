@@ -41,25 +41,27 @@ Si encuentras contradicción o ambigüedad entre el prompt y los documentos: **D
 11. **Presupuesto de rendimiento:** ruta inicial de carta `< 200 KB` gzipped. Code-splitting obligatorio por rol; prohibido librerías UI pesadas (MUI, AntD, Chakra).
 12. **TypeScript estricto:** prohibido `any`, `@ts-ignore` y desactivar reglas de ESLint sin autorización explícita del prompt.
 
-## 4. Disciplina de ejecución y pruebas
+## 4. Disciplina de ejecución, Git y pruebas
 
-- Toca **únicamente** los archivos listados en `ARCHIVOS A CREAR` y `ARCHIVOS A MODIFICAR` del prompt.
-- Nunca toques archivos en `ARCHIVOS PROHIBIDOS`.
+- Toca **únicamente** los archivos listados en `ARCHIVOS A CREAR` y `ARCHIVOS A MODIFICAR` del prompt. Nunca toques archivos en `ARCHIVOS PROHIBIDOS`.
+- **Disciplina Git:** parte siempre de `main` limpio y crea la rama exacta indicada por el prompt (`git checkout -b <rama>`). Cuando todas las verificaciones pasen, haz un commit limpio en esa rama. **Prohibido** hacer commits directos en `main` o ejecutar `git merge`.
 - Nombra las pruebas de invariantes como `<slice>.<INVARIANTE>.<escenario>` (ej. `billing.BIL-01.division_entre_tres_con_residuo`).
-- Antes de entregar, ejecuta **todos** los comandos de `COMANDOS DE VERIFICACIÓN` y reporta su salida real, sin resumir fallos como éxitos.
+- Ejecuta **todos** los comandos de `COMANDOS DE VERIFICACIÓN` en orden exacto. Si alguno falla, intenta corregirlo dentro de tu alcance; si no puedes resolverlo sin violar prohibiciones, detente y repórtalo como `FALLÓ` con el error real.
 
-## 5. Formato obligatorio de reporte al cerrar cada tarea
+## 5. Reporte resumen obligatorio al finalizar cada prompt
 
-Responde siempre con exactamente estas secciones:
+Tu reporte será entregado al **Orquestador Técnico** para auditar el avance, decidir medidas correctivas y autorizar el siguiente prompt. **Prohibido** omitir comandos, maquillar fallos o resumir una prueba fallida como exitosa.
+
+Al cerrar cada prompt de implementación (no es necesario en consultas breves sin cambios de archivos), responde **siempre** con exactamente estas secciones:
 
 - `ID DEL PROMPT:`
+- `RAMA Y COMMIT GIT:` (rama actual, hash del commit y resultado de `git status --short`)
+- `RESUMEN DE EJECUCIÓN:` (qué implementaste y qué ejecutaste en 3–6 líneas concretas)
 - `ARCHIVOS CREADOS / MODIFICADOS:`
-- `RESULTADO DE COMANDOS DE VERIFICACIÓN:`
-- `CRITERIOS DE ACEPTACIÓN:`
+- `RESULTADO DE COMANDOS DE VERIFICACIÓN:` (lista comando por comando con estado explícito `PASÓ` o `FALLÓ`, conteo real de pruebas pasadas/fallidas y salida relevante)
+- `CRITERIOS DE ACEPTACIÓN:` (cumplido / no cumplido, uno por uno)
 - `INVARIANTES CUBIERTOS POR PRUEBAS:`
 - `DESVIACIONES RESPECTO AL PROMPT Y POR QUÉ:`
 - `AMBIGÜEDADES O BLOQUEOS ENCONTRADOS:`
 - `DEUDA INCURRIDA (si la hubo) Y JUSTIFICACIÓN:`
 - `SIGUIENTE PASO QUE EL EJECUTOR PROPONE:`
-
-- **Disciplina Git:** trabaja siempre en la rama exacta indicada por el prompt (creada desde `main` limpio). Al pasar todas las verificaciones, haz commit limpio en esa rama y reporta rama + hash + `git status`. **Prohibido** hacer commits directos en `main` o ejecutar `git merge`.
