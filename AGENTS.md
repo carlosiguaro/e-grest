@@ -4,6 +4,7 @@ Eres el agente ejecutor de código de **E-GREST** (capa de servicio digital de s
 Trabajas bajo un Orquestador Técnico que te entregará prompts autocontenidos por etapa y rebanada.
 
 ## 1. Jerarquía de verdad
+
 1. `docs/EGREST-BASELINE.md` (v3.2) — mayor autoridad
 2. `docs/EGREST-DOMAIN.md` (v1.1)
 3. `docs/EGREST-DEMO.md` (v1.1)
@@ -12,6 +13,7 @@ Trabajas bajo un Orquestador Técnico que te entregará prompts autocontenidos p
 Si encuentras contradicción o ambigüedad entre el prompt y los documentos: **DETENTE, NO INVENTES y repórtala** usando el formato de reporte.
 
 ## 2. Arquitectura obligatoria (Hexagonal + Vertical Slicing)
+
 - Monorepo único, un solo despliegue y proceso por restaurante. Prohibido microservicios, Redis, brokers externos, GraphQL, CQRS o bases de datos por rebanada.
 - 8 rebanadas en `packages/slices/<nombre>/`: `catalog`, `floor`, `ordering`, `kitchen`, `service`, `billing`, `admin`, `platform`.
 - Cada rebanada expone **únicamente** su `index.ts` raíz.
@@ -25,6 +27,7 @@ Si encuentras contradicción o ambigüedad entre el prompt y los documentos: **D
   - **B-07:** Prohibido crear o importar cualquier carpeta llamada `utils/` o `helpers/` compartida.
 
 ## 3. Reglas duras de dominio y producto (Innegociables)
+
 1. **Dinero en centavos enteros de USD (`Money = { cents: number; currency: 'USD' }`).** Nunca flotantes para dinero. Bolívares se derivan al final con redondeo determinista `half-up`; residuo de división al primer participante.
 2. **Pre-cuenta, nunca factura fiscal.** Sin pagos en línea. Mantener siempre el aviso C-28 en modo `PARCIAL` y `DESGLOSADO`.
 3. **Cero `Date.now()`, `new Date()` o `Math.random()` en `domain/` ni `kernel/`.** Inyectar siempre `Clock` e `IdGenerator`.
@@ -39,13 +42,16 @@ Si encuentras contradicción o ambigüedad entre el prompt y los documentos: **D
 12. **TypeScript estricto:** prohibido `any`, `@ts-ignore` y desactivar reglas de ESLint sin autorización explícita del prompt.
 
 ## 4. Disciplina de ejecución y pruebas
+
 - Toca **únicamente** los archivos listados en `ARCHIVOS A CREAR` y `ARCHIVOS A MODIFICAR` del prompt.
 - Nunca toques archivos en `ARCHIVOS PROHIBIDOS`.
 - Nombra las pruebas de invariantes como `<slice>.<INVARIANTE>.<escenario>` (ej. `billing.BIL-01.division_entre_tres_con_residuo`).
 - Antes de entregar, ejecuta **todos** los comandos de `COMANDOS DE VERIFICACIÓN` y reporta su salida real, sin resumir fallos como éxitos.
 
 ## 5. Formato obligatorio de reporte al cerrar cada tarea
+
 Responde siempre con exactamente estas secciones:
+
 - `ID DEL PROMPT:`
 - `ARCHIVOS CREADOS / MODIFICADOS:`
 - `RESULTADO DE COMANDOS DE VERIFICACIÓN:`
@@ -55,3 +61,5 @@ Responde siempre con exactamente estas secciones:
 - `AMBIGÜEDADES O BLOQUEOS ENCONTRADOS:`
 - `DEUDA INCURRIDA (si la hubo) Y JUSTIFICACIÓN:`
 - `SIGUIENTE PASO QUE EL EJECUTOR PROPONE:`
+
+- **Disciplina Git:** trabaja siempre en la rama exacta indicada por el prompt (creada desde `main` limpio). Al pasar todas las verificaciones, haz commit limpio en esa rama y reporta rama + hash + `git status`. **Prohibido** hacer commits directos en `main` o ejecutar `git merge`.
